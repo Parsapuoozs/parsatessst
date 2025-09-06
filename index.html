@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vexo.wz - بهترین DNS برای کنسول‌های بازی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- پیام خوش‌آمدگویی -->
+    <div class="welcome-message" id="welcomeMessage">
+        <div class="welcome-content">
+            <span class="close-welcome" onclick="closeWelcome()">&times;</span>
+            <h2 id="welcomeText">به Vexo.wz خوش آمدید! بهترین DNSها برای کنسول بازی</h2>
+        </div>
+    </div>
+
+    <!-- هدر نازک و جذاب -->
+    <header class="thin-header">
+        <div class="container">
+            <div class="header-content">
+                <button class="support-btn" onclick="openSupport()">
+                    <i class="fas fa-headset"></i>
+                    <span>پشتیبانی</span>
+                </button>
+                <a href="#" class="logo">
+                    <i class="fas fa-network-wired"></i>
+                    <span>vexo.wz</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش اصلی -->
+    <main class="container">
+        <!-- فیلترها -->
+        <section class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="console-type">نوع کنسول</label>
+                    <select id="console-type">
+                        <option value="">همه</option>
+                        <option value="ps">PlayStation</option>
+                        <option value="xbox">Xbox</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="provider">سرویس دهنده</label>
+                    <select id="provider">
+                        <option value="">همه</option>
+                        <option value="irancell">ایرانسل</option>
+                        <option value="rightel">رایتل</option>
+                        <option value="mci">همراه اول</option>
+                        <option value="shatel">شاتل</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="service-type">نوع سرویس</label>
+                    <select id="service-type">
+                        <option value="">همه</option>
+                        <option value="download">دانلود</option>
+                        <option value="gaming">بازی با پینگ پایین</option>
+                    </select>
+                </div>
+            </div>
+            <button class="search-btn" onclick="filterDNS()">
+                <i class="fas fa-search"></i>
+                جستجو
+            </button>
+        </section>
+
+        <!-- لیست DNS -->
+        <section class="dns-list" id="dns-list">
+            <!-- آیتم های DNS توسط جاوااسکریپت تولید می شوند -->
+        </section>
+    </main>
+
+    <!-- دکمه ارسال DNS جدید -->
+    <button class="custom-dns-btn" onclick="openSubmitModal()">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- مودال آمار -->
+    <div class="modal" id="stats-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <h2 class="modal-title" id="stats-modal-title">آمار DNS</h2>
+            <p class="modal-desc" id="stats-modal-desc">اطلاعات آماری درباره عملکرد این DNS</p>
+            
+            <div class="stats-container">
+                <div class="stat-chart">
+                    <div class="chart-title">میزان رضایت کاربران</div>
+                    <canvas id="satisfaction-chart"></canvas>
+                </div>
+                
+                <div class="stat-chart">
+                    <div class="chart-title">توزیع دستگاه‌های استفاده‌کننده</div>
+                    <canvas id="device-chart"></canvas>
+                </div>
+                
+                <div class="stat-chart">
+                    <div class="chart-title">سرویس‌دهنده‌های استفاده‌شده</div>
+                    <canvas id="provider-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ارسال DNS -->
+    <div class="modal" id="submit-modal">
+        <div class="modal-content submit-modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <div class="submit-icon">
+                <i class="fas fa-share-alt"></i>
+            </div>
+            
+            <h2 class="modal-title">اشتراک‌گذاری DNS جدید</h2>
+            
+            <p class="submit-description">
+                چنانچه دی ان اس جدید و کاربردی دارید می‌خواهید آن را با ما به اشتراک بگذارید،<br>
+                بعد از هر 10 دی ان اس خوب، 1 ماه دی ان اس اختصاصی به شما تعلق می‌گیرد.
+            </p>
+            
+            <button class="submit-btn" onclick="submitDNS()">
+                <i class="fab fa-telegram"></i>
+                ارسال دی ان اس
+            </button>
+        </div>
+    </div>
+
+    <!-- بخش کاربران -->
+    <section class="users-section">
+        <div class="container">
+            <div class="users-content">
+                <div class="users-info">
+                    <h2>به جمع کاربران ما بپیوندید</h2>
+                    <p>هم اکنون بیش از <span id="usersCountDisplay">573</span> کاربر از خدمات ما استفاده می‌کنند</p>
+                    <button class="join-btn" id="joinButton" onclick="joinUsers()">
+                        <i class="fas fa-user-plus"></i>
+                        به ما بپیوندید
+                    </button>
+                </div>
+                <div class="users-graphic">
+                    <div class="graphic-circle">
+                        <i class="fas fa-users"></i>
+                        <span class="live-count" id="liveUsersCount">573</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش نظرات کاربران -->
+    <section class="user-reviews">
+        <div class="container">
+            <h2 class="reviews-title">نظرات کاربران راضی</h2>
+            <div class="reviews-container" id="reviewsContainer">
+                <!-- نظرات توسط جاوااسکریپت تولید می شوند -->
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">© 2023 vexo.wz - تمام حقوق محفوظ است</div>
+                <div class="developer">توسعه داده شده توسط پارسا باقرزاد سعید</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
